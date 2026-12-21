@@ -14,12 +14,6 @@ QStringList status = {
     "...", "gefangen", "nicht gefangen", "gestorben"
 };
 
-QFile games("games/games");
-
-QStringList game = {
-
-};
-
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -27,10 +21,41 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     this->setWindowTitle("Nuzlocke Tracker");
 
-    QList<QComboBox*> alleComboBoxen = this->findChildren<QComboBox*>();
+    QString gamesJsonPath = "games/games.json";
+    QFile gamesFile(gamesJsonPath);
 
-    for (QComboBox *box : alleComboBoxen) {
-        box->addItems(status);
+    //validiere json inhalt
+    if (gamesFile.open(QIODevice::ReadOnly)) {
+        QByteArray Bytes = gamesFile.readAll();
+        gamesFile.close();
+
+        QJsonParseError JsonError;
+        QJsonDocument Document = QJsonDocument::fromJson(Bytes, &JsonError);
+
+        if (JsonError.error != QJsonParseError::NoError) {
+            qDebug() << "Error in Json Data : " << JsonError.errorString();
+            return;
+        }
+        else {
+            qDebug() << "No Error in Json Data.";
+        }
+
+        //json lesen und in combobox laden
+        if (Document.isArray()) {
+            QJsonArray gamesArray = Document.array();
+            ui->gamesComboBox->clear();
+
+            for(const QJsonValue &value : gamesArray) {
+                if (value.isObject()) {
+                    QJsonObject gamesObj = value.toObject();
+
+                    QString id = gamesObj.value("id").toString();
+                    QString name = gamesObj.value("name").toString();
+
+                    ui->gamesComboBox->addItem(name, id);
+                }
+            }
+        }
     }
 
     connect(ui->exitButton, &QPushButton::clicked, this, &MainWindow::eventExitButton);
@@ -52,6 +77,8 @@ MainWindow::MainWindow(QWidget *parent)
         }
     }
     settings.endGroup();
+
+    QList<QComboBox*> alleComboBoxen = this->findChildren<QComboBox*>();
 
     settings.beginGroup("ComboBoxen");
     const auto alleComboBoxenSave = this->findChildren<QComboBox*>();
@@ -78,7 +105,16 @@ void MainWindow::eventExitButton()
 
 void MainWindow::eventLoadButton()
 {
+    QString selectedGame = ui->gamesComboBox->currentText();
+    qDebug() << selectedGame;
+
     ui->stackedWidget->setCurrentIndex(1);
+
+    QList<QComboBox*> alleComboBoxen = this->findChildren<QComboBox*>();
+
+    for (QComboBox *box : alleComboBoxen) {
+        box->addItems(status);
+    }
 }
 
 void MainWindow::eventBackButton()

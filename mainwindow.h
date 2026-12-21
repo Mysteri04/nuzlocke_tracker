@@ -20,6 +20,7 @@
 #include <QJsonArray>
 #include <QJsonParseError>
 #include <QJsonParseError>
+#include <QDir>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
