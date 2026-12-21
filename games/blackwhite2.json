@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "id": "route19", "name": "Route 19" },
+    { "id": "route20", "name": "Route 20" },
+    { "id": "route4", "name": "Route 4" },
+    { "id": "dausinghof", "name": "Dausing-Hof" },
+    { "id": "vapydrowerke", "name": "Vapydro-Werke" },
+    { "id": "stratoskanalisation", "name": "Stratos-Kanalisation" },
+    { "id": "alterfluchtweg", "name": "Alter Fluchtweg" },
+    { "id": "stratoscity", "name": "Stratos City" }
+  ]
+}
