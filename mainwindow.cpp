@@ -14,7 +14,9 @@ QStringList status = {
     "...", "gefangen", "nicht gefangen", "gestorben"
 };
 
-QStringList games = {
+QFile games("games/games");
+
+QStringList game = {
 
 };
 
