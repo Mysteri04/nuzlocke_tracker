@@ -69,7 +69,7 @@ MainWindow::MainWindow(QWidget *parent)
     QSettings settings("daten", "nuzlock_tracker");
 
     settings.beginGroup("LineEdits");
-    const auto alleLineEditSave = this->findChildren<QLineEdit*>();
+    const auto alleLineEditSave = ui->scrollArea->findChildren<QLineEdit*>();
     for (QLineEdit *edit : alleLineEditSave) {
         if (!edit->objectName().isEmpty()) {
             //liest namen anhand eindeutigen namen
@@ -78,10 +78,10 @@ MainWindow::MainWindow(QWidget *parent)
     }
     settings.endGroup();
 
-    QList<QComboBox*> alleComboBoxen = this->findChildren<QComboBox*>();
+    QList<QComboBox*> alleComboBoxen = ui->scrollArea->findChildren<QComboBox*>();
 
     settings.beginGroup("ComboBoxen");
-    const auto alleComboBoxenSave = this->findChildren<QComboBox*>();
+    const auto alleComboBoxenSave = ui->scrollArea->findChildren<QComboBox*>();
     for (QComboBox *box : alleComboBoxen) {
         if (!box->objectName().isEmpty()) {
             //combobox index laden
@@ -110,7 +110,7 @@ void MainWindow::eventLoadButton()
 
     ui->stackedWidget->setCurrentIndex(1);
 
-    QList<QComboBox*> alleComboBoxen = this->findChildren<QComboBox*>();
+    QList<QComboBox*> alleComboBoxen = ui->scrollArea->findChildren<QComboBox*>();
 
     for (QComboBox *box : alleComboBoxen) {
         box->addItems(status);
@@ -124,8 +124,8 @@ void MainWindow::eventBackButton()
 
 void MainWindow::eventResetButton()
 {
-    QList<QLineEdit*> alleLineEdit = this->findChildren<QLineEdit*>();
-    QList<QComboBox*> alleComboBoxen = this->findChildren<QComboBox*>();
+    QList<QLineEdit*> alleLineEdit = ui->scrollArea->findChildren<QLineEdit*>();
+    QList<QComboBox*> alleComboBoxen = ui->scrollArea->findChildren<QComboBox*>();
 
     for (QLineEdit *lineEdit : alleLineEdit) {
         lineEdit->clear();
@@ -150,7 +150,7 @@ void MainWindow::eventSaveButton()
     QSettings settings("daten", "nuzlock_tracker");
 
     settings.beginGroup("LineEdits");
-    const auto alleLineEditSave = this->findChildren<QLineEdit*>();
+    const auto alleLineEditSave = ui->scrollArea->findChildren<QLineEdit*>();
     for (QLineEdit *edit : alleLineEditSave) {
         if (!edit->objectName().isEmpty()) {
             //liest namen anhand eindeutigen namen
@@ -160,7 +160,7 @@ void MainWindow::eventSaveButton()
     settings.endGroup();
 
     settings.beginGroup("ComboBoxen");
-    const auto alleComboBoxenSave = this->findChildren<QComboBox*>();
+    const auto alleComboBoxenSave = ui->scrollArea->findChildren<QComboBox*>();
     for (QComboBox *box : alleComboBoxenSave) {
         if (!box->objectName().isEmpty()) {
             //speichert position von combobox
