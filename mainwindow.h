@@ -21,6 +21,9 @@
 #include <QJsonParseError>
 #include <QJsonParseError>
 #include <QDir>
+#include <QWidget>
+#include <QLayout>
+#include <QLayoutItem>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
